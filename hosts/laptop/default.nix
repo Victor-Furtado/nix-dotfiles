@@ -7,6 +7,15 @@
 
   networking.hostName = "nix-14G2ITL";
   networking.networkmanager.enable = true;
+  networking.networkmanager.dns = "none";
+  networking.networkmanager.settings.main.rc-manager = "unmanaged";
+  networking.nameservers = [
+    "1.1.1.1"
+    "8.8.8.8"
+    "1.0.0.1"
+    "8.8.4.4"
+  ];
+  networking.resolvconf.dnsSingleRequest = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
