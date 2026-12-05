@@ -1,8 +1,15 @@
-{ ... }: {
-  services.xserver.enable = true;
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+{ lib, pkgs, ... }: {
+  programs.hyprland.enable = true;
 
-  services.xserver.xkb.layout = "br";
-  services.xserver.xkb.variant = "";
+  services.greetd = {
+    enable = true;
+    useTextGreeter = true;
+    settings.default_session.command = "${lib.getExe pkgs.tuigreet} --time --remember --cmd ${lib.getExe pkgs.hyprland}";
+  };
+
+  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+  environment.systemPackages = with pkgs; [
+    brightnessctl
+  ];
 }
