@@ -1,0 +1,59 @@
+{ ... }: {
+  programs.wofi = {
+    enable = true;
+    settings = {
+      width = 600;
+      height = 400;
+      mode = "drun";
+      colors = "colors";
+      filter_rate = 100;
+      allow_markup = true;
+      no_actions = true;
+      halign = "fill";
+      orientation = "vertical";
+      content_halign = "fill";
+      "drun-display_generic" = true;
+    };
+    style = ''
+      window {
+        margin: 0px;
+        border: 1px solid #b4befe;
+        background-color: #000000;
+        font-family: JetBrains Mono;
+        border-radius: 3px;
+      }
+
+      #input {
+        margin: 5px;
+        border: none;
+        color: #cdd6f4;
+        background-color: #44475a;
+      }
+
+      #inner-box {
+        margin: 5px;
+        border: none;
+        background-color: #000000;
+        border-radius: 5px;
+      }
+
+      #outer-box {
+        margin: 5px;
+        border: none;
+        background-color: #000000;
+      }
+
+      #text {
+        margin: 5px;
+        border: none;
+        color: #cdd6f4;
+      }
+
+      #entry:selected {
+        background-color: #44475a;
+        border-radius: 5px;
+        font-style: italic;
+      }
+    '';
+  };
+}
