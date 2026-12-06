@@ -4,10 +4,8 @@
     grim
     hyprshot
     libnotify
-    networkmanagerapplet
     pamixer
     pavucontrol
-    playerctl
     slurp
     swaybg
     thunar
@@ -52,7 +50,6 @@
 
       exec-once = [
         (lib.getExe pkgs.hyprpolkitagent)
-        "${lib.getExe' pkgs.networkmanagerapplet "nm-applet"} --indicator"
         "${lib.getExe pkgs.wlsunset} -t 5200 -S 9:00 -s 19:30"
         "${lib.getExe' pkgs.wl-clipboard "wl-paste"} --type text --watch ${lib.getExe pkgs.cliphist} store"
         "${lib.getExe' pkgs.wl-clipboard "wl-paste"} --type image --watch ${lib.getExe pkgs.cliphist} store"
@@ -201,9 +198,6 @@
         ", XF86AudioLowerVolume, exec, ${lib.getExe pkgs.pamixer} -ud 3"
         ", XF86AudioRaiseVolume, exec, ${lib.getExe pkgs.pamixer} -ui 3"
         ", XF86AudioMute, exec, ${lib.getExe pkgs.pamixer} -t"
-        ", XF86AudioPlay, exec, ${lib.getExe pkgs.playerctl} play-pause"
-        ", XF86AudioNext, exec, ${lib.getExe pkgs.playerctl} next"
-        ", XF86AudioPrev, exec, ${lib.getExe pkgs.playerctl} previous"
         ", XF86MonBrightnessDown, exec, ${lib.getExe pkgs.brightnessctl} set 1%-"
         ", XF86MonBrightnessUp, exec, ${lib.getExe pkgs.brightnessctl} set +1%"
       ];

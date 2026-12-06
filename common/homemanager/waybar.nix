@@ -20,11 +20,9 @@
         "clock"
       ];
       modules-right = [
-        "temperature"
         "tray"
-        "custom/playerctl"
-        "pulseaudio"
         "network"
+        "pulseaudio"
         "battery"
       ];
 
@@ -70,16 +68,6 @@
         "5" = [ ];
       };
 
-      temperature = {
-        interval = 4;
-        critical-threshold = 80;
-        format-critical = "<span color=\"#b4befe\">{temperatureC}°C </span>";
-        format = "<span color=\"#b4befe\">{temperatureC}°C </span>";
-        format-icons = [ "" "" "" ];
-        max-length = 7;
-        min-length = 7;
-      };
-
       memory = {
         format = " {}%";
         format-alt = " {used}/{total} GiB";
@@ -119,25 +107,11 @@
       };
 
       pulseaudio = {
-        format = "{icon} {volume}%";
-        format-muted = "  {volume}%";
+        format = "{icon}{volume}%";
+        format-muted = "{volume}%";
         format-icons.default = [ " " ];
         scroll-step = 5;
         on-click = "pavucontrol";
-      };
-
-      "custom/playerctl" = {
-        format = "{icon}";
-        return-type = "json";
-        max-length = 64;
-        exec = "playerctl -a metadata --format '{\"text\": \"{{artist}} - {{markup_escape(title)}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F";
-        on-click-middle = "playerctl play-pause";
-        on-click = "playerctl previous";
-        on-click-right = "playerctl next";
-        format-icons = {
-          Playing = "<span foreground='#E5B9C6'>󰒮 󰐌 󰒭</span>";
-          Paused = "<span foreground='#928374'>󰒮 󰏥 󰒭</span>";
-        };
       };
 
       battery = {
@@ -146,7 +120,7 @@
           warning = 30;
           critical = 15;
         };
-        format = "{icon}  {capacity}%";
+        format = "{icon} {capacity}%";
         format-charging = "{capacity}% 󱐌";
         format-plugged = "{capacity}% 󱐌";
         format-alt = "{icon} {time}";
