@@ -18,6 +18,11 @@
       la = "eza -lha --icons";
       cat = "bat";
       grep = "rg";
+
+      nix-node = "nix shell nixpkgs#nodejs_24";
+      nix-go = "nix shell nixpkgs#go";
+      nix-py = "nix shell nixpkgs#python3";
+      nix-dev = "nix shell nixpkgs#nodejs_24 nixpkgs#go nixpkgs#python3";
     };
 
     initExtra = lib.mkMerge [
