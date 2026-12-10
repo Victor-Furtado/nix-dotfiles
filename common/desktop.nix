@@ -23,5 +23,6 @@
     bluetui
     brightnessctl
     btop
+    wiremix
   ];
 }

@@ -131,7 +131,7 @@
         format-muted = "{volume}%";
         format-icons.default = [ " " ];
         scroll-step = 5;
-        on-click = "pavucontrol";
+        on-click = "kitty --class modal --override remember_window_size=no -e wiremix";
       };
 
       battery = {

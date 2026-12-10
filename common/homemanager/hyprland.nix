@@ -5,7 +5,6 @@
     hyprshot
     libnotify
     pamixer
-    pavucontrol
     slurp
     swaybg
     thunar
@@ -227,13 +226,6 @@
         opacity = 0.8 0.8
       }
       windowrule {
-        name = pavucontrol
-        match:class = ^(pavucontrol)$
-        opacity = 0.8 0.7
-        float = true
-        size = 800 500
-      }
-      windowrule {
         name = modal
         match:class = ^(modal)$
         float = true
@@ -241,13 +233,6 @@
         size = 920 700
         stay_focused = true
         suppress_event = maximize fullscreen
-      }
-      windowrule {
-        name = volume-control
-        match:title = ^(Volume Control)$
-        float = true
-        move = 20% 20%
-        size = 800 500
       }
       windowrule {
         name = float-dialogs
@@ -258,17 +243,6 @@
         name = float-dialog-classes
         match:class = ^(file_progress|confirm|dialog|download|notification|error)$
         float = true
-      }
-      windowrule {
-        name = firefox-workspace
-        match:class = ^(firefox)$
-        workspace = 1
-        idle_inhibit = fullscreen
-      }
-      windowrule {
-        name = mpv-idle
-        match:class = ^(mpv)$
-        idle_inhibit = focus
       }
     '';
   };
