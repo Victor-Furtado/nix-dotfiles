@@ -34,6 +34,8 @@
         tooltip = true;
         tooltip-format = "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
         format-alt = " {:%d/%m}";
+        format-alt-click = "click-right";
+        on-click = "kitty --class modal --override remember_window_size=no -e bash -c 'curl -fsS \"https://wttr.in/Sao_Paulo?0q\"; printf \"\\npress enter to close \"; read'";
       };
 
       "hyprland/workspaces" = {
@@ -297,4 +299,5 @@
       }
     '';
   };
+
 }
