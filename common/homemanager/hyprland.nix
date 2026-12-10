@@ -45,6 +45,8 @@
         "MOZ_ENABLE_WAYLAND,1"
         "NIXOS_OZONE_WL,1"
         "OZONE_PLATFORM,wayland"
+        "XCURSOR_THEME,everforest-cursors"
+        "XCURSOR_SIZE,24"
       ];
 
       exec-once = [
@@ -164,7 +166,7 @@
         "$mod CTRL, up, resizeactive, 0 -20"
         "$mod CTRL, down, resizeactive, 0 20"
 
-        "$mod, SHIFT, Escape, movetoworkspace, special"
+        "$mod SHIFT, Escape, movetoworkspace, special"
         "$mod, Escape, togglespecialworkspace"
 
         "$mod, 1, workspace, 1"
@@ -246,6 +248,13 @@
         float = true
       }
     '';
+  };
+
+  home.pointerCursor = {
+    name = "everforest-cursors";
+    package = pkgs.everforest-cursors;
+    size = 24;
+    gtk.enable = true;
   };
 
   gtk = {
