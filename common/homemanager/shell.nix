@@ -2,7 +2,7 @@
   home.sessionVariables = {
     EDITOR = "micro";
     TERMINAL = lib.getExe pkgs.kitty;
-    LS_COLORS = "di=32:ln=36:so=35:pi=33:ex=92";
+    LS_COLORS = "di=38;2;57;255;136:ln=38;2;163;230;53:so=38;2;214;168;75:pi=38;2;140;169;149:ex=38;2;220;233;223";
   };
 
   programs.bash = {
@@ -43,25 +43,59 @@
   programs.bat.enable = true;
   programs.ripgrep.enable = true;
   programs.fd.enable = true;
-  programs.fastfetch.enable = true;
+  programs.fastfetch = {
+    enable = true;
+    settings = {
+      display = {
+        brightColor = false;
+        separator = "  ";
+        color = {
+          title = "#39FF88";
+          keys = "#8CA995";
+          output = "#DCE9DF";
+          separator = "#1B2A20";
+        };
+      };
+      modules = [
+        "title"
+        "separator"
+        "os"
+        "host"
+        "kernel"
+        "uptime"
+        "packages"
+        "shell"
+        "de"
+        "wm"
+        "terminal"
+        "cpu"
+        "gpu"
+        "memory"
+        "disk"
+        "battery"
+        "break"
+        "colors"
+      ];
+    };
+  };
 
   programs.starship = {
     enable = true;
     settings = {
       add_newline = true;
       character = {
-        success_symbol = "[➜](bold #2e7d32)";
-        error_symbol = "[➜](bold #d32f2f)";
+        success_symbol = "[➜](bold #39FF88)";
+        error_symbol = "[➜](bold #D6A84B)";
       };
       directory = {
-        style = "bold #2e7d32";
+        style = "bold #39FF88";
         truncation_length = 3;
         truncate_to_repo = true;
       };
-      git_branch.style = "bold #fbc02d";
-      git_status.style = "bold #fbc02d";
+      git_branch.style = "bold #A3E635";
+      git_status.style = "bold #D6A84B";
       cmd_duration = {
-        style = "#9e9e9e";
+        style = "#8CA995";
         min_time = 500;
         show_milliseconds = false;
       };
@@ -81,17 +115,17 @@
       "--marker=✓"
     ];
     colors = {
-      "bg+" = "#1f2a1f";
-      bg = "#141a14";
-      spinner = "#f9e2af";
-      hl = "#a6e3a1";
-      fg = "#cdd6f4";
-      header = "#f9e2af";
-      info = "#89b4fa";
-      pointer = "#a6e3a1";
-      marker = "#f9e2af";
-      "fg+" = "#ffffff";
-      "hl+" = "#a6e3a1";
+      "bg+" = "#1B2A20";
+      bg = "#080D0B";
+      spinner = "#D6A84B";
+      hl = "#39FF88";
+      fg = "#8CA995";
+      header = "#D6A84B";
+      info = "#A3E635";
+      pointer = "#39FF88";
+      marker = "#A3E635";
+      "fg+" = "#DCE9DF";
+      "hl+" = "#39FF88";
     };
     fileWidgetOptions = [
       "--preview 'bat --style=numbers --color=always {} 2>/dev/null || eza -T {}'"

@@ -66,8 +66,8 @@
         gaps_in = 3;
         gaps_out = 1;
         border_size = 2;
-        "col.active_border" = "rgba(33ccffee) rgba(00ff99ee) 45deg";
-        "col.inactive_border" = "rgba(595959aa)";
+        "col.active_border" = "rgba(39ff88ee)";
+        "col.inactive_border" = "rgba(1b2a20ff)";
         layout = "dwindle";
         allow_tearing = false;
       };
@@ -90,7 +90,7 @@
           offset = "1 2";
           range = 10;
           render_power = 5;
-          color = "rgba(1a1a1aee)";
+          color = "rgba(080d0bcc)";
         };
         blur = {
           enabled = true;
@@ -219,12 +219,12 @@
       windowrule {
         name = firefox-opacity
         match:class = ^(firefox)$
-        opacity = 0.9 0.9
+        opacity = 1 1
       }
       windowrule {
         name = thunar-opacity
         match:class = ^(thunar)$
-        opacity = 0.8 0.8
+        opacity = 1 1
       }
       windowrule {
         name = modal
@@ -245,6 +245,26 @@
         match:class = ^(file_progress|confirm|dialog|download|notification|error)$
         float = true
       }
+    '';
+  };
+
+  gtk = {
+    enable = true;
+    colorScheme = "dark";
+    gtk3.extraCss = ''
+      window, .background, decoration { background-color: #101A15; color: #DCE9DF; }
+      headerbar, .titlebar { background-color: #080D0B; color: #DCE9DF; }
+      button, entry, treeview { background-color: #1B2A20; color: #DCE9DF; }
+      button:hover { color: #39FF88; }
+      selection, :selected { background-color: #1B2A20; color: #39FF88; }
+      entry { caret-color: #39FF88; }
+    '';
+    gtk4.extraCss = ''
+      window, .background { background-color: #101A15; color: #DCE9DF; }
+      headerbar { background-color: #080D0B; color: #DCE9DF; }
+      button, entry { background-color: #1B2A20; color: #DCE9DF; }
+      button:hover { color: #39FF88; }
+      selection, :selected { background-color: #1B2A20; color: #39FF88; }
     '';
   };
 }

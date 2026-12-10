@@ -29,7 +29,7 @@
       ];
 
       clock = {
-        calendar.format.today = "<span color='#b4befe'><b><u>{}</u></b></span>";
+        calendar.format.today = "<span color='#39FF88'><b><u>{}</u></b></span>";
         format = " {:%H:%M}";
         tooltip = true;
         tooltip-format = "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
@@ -155,7 +155,7 @@
       };
 
       backlight = {
-        format = "<span color=\"#b4befe\"> {icon} {percent}%</span>";
+        format = "<span color=\"#A3E635\"> {icon} {percent}%</span>";
         format-alt = " {percent}% {icon}";
         format-alt-click = "click-right";
         format-icons = [ "󰃜" "󰃛" "󰃚" ];
@@ -173,11 +173,12 @@
         min-height: 0px;
         font-family: "JetBrainsMono Nerd Font";
         font-weight: bold;
-        opacity: 0.98;
+        opacity: 1;
       }
 
       window#waybar {
-        background: none;
+        background: #080D0B;
+        color: #DCE9DF;
       }
 
       #workspaces {
@@ -185,14 +186,17 @@
         padding: 0 .1rem;
 }
       #workspaces button {
-        color: #cdd6f4;
+        color: #8CA995;
         padding: 0 .1rem;
 }
       #workspaces button.empty {
-        color: #6c7086;
+        color: #1B2A20;
       }
       #workspaces button.active {
-        color: #b4befe;
+        color: #39FF88;
+      }
+      #workspaces button.urgent {
+        color: #D6A84B;
       }
 
       #tray,
@@ -205,7 +209,30 @@
       #clock,
       #battery {
         font-size: 1rem;
-        color: #cdd6f4;
+        color: #DCE9DF;
+      }
+
+      #cpu,
+      #memory,
+      #disk,
+      #network,
+      #bluetooth.connected,
+      #clock {
+        color: #39FF88;
+      }
+
+      #network.disconnected,
+      #network.disabled,
+      #network.linked,
+      #bluetooth.off,
+      #bluetooth.disabled,
+      #pulseaudio.muted {
+        color: #8CA995;
+      }
+
+      #battery.charging,
+      #battery.plugged {
+        color: #A3E635;
       }
 
       #cpu {
@@ -239,18 +266,34 @@
         padding: 0 1rem;
       }
 
+      #workspaces,
+      #cpu,
+      #memory,
+      #disk,
+      #network,
+      #bluetooth,
+      #pulseaudio,
+      #battery {
+        border-left: 1px solid #8CA995;
+      }
+
       #custom-nixicon {
         font-size: 1.5rem;
-        color: #b4befe;
+        color: #A3E635;
         padding: 0 1rem;
       }
 
+      #battery.warning,
+      #battery.critical {
+        color: #D6A84B;
+      }
+
       tooltip {
-        background: #1e1e2e;
-        border: 1px solid #45475a;
+        background: #101A15;
+        border: 1px solid #1B2A20;
       }
       tooltip label {
-        color: #b4befe;
+        color: #DCE9DF;
       }
     '';
   };
