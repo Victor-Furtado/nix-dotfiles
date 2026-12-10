@@ -5,7 +5,7 @@
     settings.mainBar = {
       position = "top";
       layer = "top";
-      height = 3;
+      height = 1;
       margin-top = 0;
       margin-bottom = 0;
       margin-left = 0;
@@ -154,13 +154,13 @@
       }
 
       #workspaces {
-        font-size: 18px;
-        padding-left: 15px;
+        font-size: 1rem;
+        padding-left: 1rem;
       }
       #workspaces button {
         color: #cdd6f4;
-        padding-left: 6px;
-        padding-right: 6px;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
       }
       #workspaces button.empty {
         color: #6c7086;
@@ -177,7 +177,7 @@
       #disk,
       #clock,
       #battery {
-        font-size: 15px;
+        font-size: 1rem;
         color: #cdd6f4;
       }
 

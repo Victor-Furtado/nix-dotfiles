@@ -31,7 +31,7 @@
       "$menu" = lib.getExe pkgs.wofi;
       "$files" = lib.getExe pkgs.thunar;
 
-      monitor = ",preferred,auto,auto";
+      monitor = ",highres,auto,1";
 
       env = [
         "XDG_CURRENT_DESKTOP,Hyprland"
