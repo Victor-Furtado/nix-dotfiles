@@ -4,6 +4,6 @@
     ./hyprland.nix
     ./kitty.nix
     ./waybar.nix
-    ./wofi.nix
+    ./hyprlauncher.nix
   ];
 }

@@ -27,7 +27,7 @@
     settings = {
       "$mod" = "SUPER";
       "$term" = lib.getExe pkgs.kitty;
-      "$menu" = lib.getExe pkgs.wofi;
+      "$menu" = lib.getExe pkgs.hyprlauncher;
       "$files" = lib.getExe pkgs.thunar;
 
       monitor = ",highres,auto,1";
@@ -135,7 +135,7 @@
       bind = [
         "$mod, Return, exec, $term"
         "$mod, E, exec, $files"
-        "$mod, SPACE, exec, pkill wofi || $menu"
+        "$mod, SPACE, exec, $menu"
         "$mod, D, exec, $menu"
 
         "$mod, Q, killactive"
