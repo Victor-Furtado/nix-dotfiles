@@ -11,6 +11,7 @@
       margin-left = 0;
       margin-right = 0;
       modules-left = [
+        "custom/nixicon"
         "hyprland/workspaces"
         "cpu"
         "memory"
@@ -22,6 +23,7 @@
       modules-right = [
         "tray"
         "network"
+        "bluetooth"
         "pulseaudio"
         "battery"
       ];
@@ -94,11 +96,23 @@
         format = " ";
         format-disconnected = " ";
         format-alt = "{ifname}: {ipaddr}/{cidr}";
-        on-click = "wl-copy $(ip -4 -o addr show scope global | awk '{print $4}' | cut -d/ -f1 | head -n1)";
-        on-click-right = "nmtui";
+        on-click = "kitty --class modal --override remember_window_size=no -e nmtui";
+        on-click-right = "wl-copy $(ip -4 -o addr show scope global | awk '{print $4}' | cut -d/ -f1 | head -n1)";
         tooltip-format = " {bandwidthUpBits}  {bandwidthDownBits}\n{ifname}\n{ipaddr}/{cidr}\n";
         tooltip-format-wifi = " {essid} {frequency}MHz\nStrength: {signaldBm}dBm ({signalStrength}%)\nIP: {ipaddr}/{cidr}\n {bandwidthUpBits}  {bandwidthDownBits}";
         interval = 10;
+      };
+
+      bluetooth = {
+        format = "";
+        format-disabled = "";
+        format-off = "";
+        format-connected = " {device_alias}";
+        format-connected-battery = " {device_alias} {device_battery_percentage}%";
+        tooltip-format = "{controller_alias}\t{controller_address}";
+        tooltip-format-connected = "{controller_alias}\t{controller_address}\n\n{device_enumerate}";
+        tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
+        on-click = "kitty --class modal --override remember_window_size=no -e bluetui";
       };
 
       tray = {
@@ -125,6 +139,13 @@
         format-plugged = "{capacity}% 󱐌";
         format-alt = "{icon} {time}";
         format-icons = [ "" "" "" "" "" ];
+      };
+
+      "custom/nixicon" = {
+        format = "󱄅";
+        tooltip = true;
+        tooltip-format = "ARE YOU READY?";
+        on-click = "kitty --class modal --override remember_window_size=no";
       };
 
       backlight = {
@@ -155,13 +176,12 @@
 
       #workspaces {
         font-size: 1rem;
-        padding-left: 1rem;
-      }
+        padding: 0 .1rem;
+}
       #workspaces button {
         color: #cdd6f4;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-      }
+        padding: 0 .1rem;
+}
       #workspaces button.empty {
         color: #6c7086;
       }
@@ -172,6 +192,7 @@
       #tray,
       #pulseaudio,
       #network,
+      #bluetooth,
       #cpu,
       #memory,
       #disk,
@@ -182,41 +203,48 @@
       }
 
       #cpu {
-        padding-left: 15px;
-        padding-right: 9px;
-        margin-left: 7px;
+        padding: 0 1rem;
       }
       #memory {
-        padding-left: 9px;
-        padding-right: 9px;
+        padding: 0 1rem;
       }
       #disk {
-        padding-left: 9px;
-        padding-right: 15px;
+        padding: 0 1rem;
       }
 
       #tray {
-        padding: 0 20px;
-        margin-left: 7px;
+        padding: 0 2rem;
       }
 
       #pulseaudio {
-        padding-left: 15px;
-        padding-right: 9px;
-        margin-left: 7px;
+        padding: 0 1rem;
       }
       #battery {
-        padding-left: 9px;
-        padding-right: 9px;
+        padding: 0 1rem;
       }
       #network {
-        padding-left: 9px;
-        padding-right: 30px;
+        padding: 0 1rem;
+      }
+      #bluetooth {
+        padding: 0 1rem;
       }
 
       #clock {
-        padding-left: 9px;
-        padding-right: 15px;
+        padding: 0 1rem;
+      }
+
+      #custom-nixicon {
+        font-size: 1.5rem;
+        color: #b4befe;
+        padding: 0 1rem;
+      }
+
+      tooltip {
+        background: #1e1e2e;
+        border: 1px solid #45475a;
+      }
+      tooltip label {
+        color: #b4befe;
       }
     '';
   };

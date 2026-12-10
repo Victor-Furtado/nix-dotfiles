@@ -234,6 +234,15 @@
         size = 800 500
       }
       windowrule {
+        name = modal
+        match:class = ^(modal)$
+        float = true
+        center = true
+        size = 800 600
+        stay_focused = true
+        suppress_event = maximize fullscreen
+      }
+      windowrule {
         name = volume-control
         match:title = ^(Volume Control)$
         float = true

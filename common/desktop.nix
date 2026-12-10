@@ -7,6 +7,11 @@
     settings.default_session.command = "${lib.getExe pkgs.tuigreet} --time --remember --cmd ${lib.getExe' pkgs.hyprland "start-hyprland"}";
   };
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
   fonts.packages = with pkgs; [
@@ -15,6 +20,7 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    bluetui
     brightnessctl
   ];
 }
