@@ -260,18 +260,91 @@
   gtk = {
     enable = true;
     colorScheme = "dark";
+    font = {
+      name = "JetBrains Mono";
+      size = 13;
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
     gtk3.extraCss = ''
-      window, .background, decoration { background-color: #101A15; color: #DCE9DF; }
-      headerbar, .titlebar { background-color: #080D0B; color: #DCE9DF; }
-      button, entry, treeview { background-color: #1B2A20; color: #DCE9DF; }
-      button:hover { color: #39FF88; }
-      selection, :selected { background-color: #1B2A20; color: #39FF88; }
+      @define-color theme_bg_color #080D0B;
+      @define-color theme_fg_color #DCE9DF;
+      @define-color theme_base_color #101A15;
+      @define-color theme_text_color #DCE9DF;
+      @define-color theme_selected_bg_color #1B2A20;
+      @define-color theme_selected_fg_color #39FF88;
+      @define-color theme_unfocused_selected_bg_color #1B2A20;
+      @define-color theme_unfocused_selected_fg_color #8CA995;
+      @define-color borders #1B2A20;
+      @define-color warning_color #D6A84B;
+      @define-color error_color #D6A84B;
+      @define-color success_color #39FF88;
+
+      window, .background, decoration {
+        background-color: #080D0B;
+        color: #DCE9DF;
+      }
+      headerbar, .titlebar, toolbar, .toolbar, statusbar {
+        background-color: #080D0B;
+        background-image: none;
+        color: #DCE9DF;
+        border-color: #1B2A20;
+        box-shadow: none;
+      }
+      button, entry, treeview, .sidebar, .sidebar .view, .path-bar {
+        background-color: #101A15;
+        background-image: none;
+        color: #DCE9DF;
+        border-color: #1B2A20;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      button:hover, .path-bar button:hover { color: #39FF88; }
+      selection, :selected, .view:selected, treeview:selected {
+        background-color: #1B2A20;
+        color: #39FF88;
+      }
       entry { caret-color: #39FF88; }
+      scrollbar trough { background-color: #080D0B; }
+      scrollbar slider {
+        background-color: #1B2A20;
+        border-radius: 0;
+        min-width: 6px;
+        min-height: 6px;
+      }
+
+      .thunar .view, .thunar iconview, .thunar treeview.view {
+        background-color: #080D0B;
+        color: #DCE9DF;
+      }
+      .thunar .sidebar, .thunar .sidebar .view, .thunar paned > box:first-child {
+        background-color: #101A15;
+        color: #8CA995;
+      }
+      .thunar .sidebar .view:selected,
+      .thunar .view:selected,
+      .thunar iconview:selected,
+      .thunar treeview.view:selected {
+        background-color: #1B2A20;
+        color: #39FF88;
+      }
+      .thunar toolbar, .thunar headerbar, .thunar .path-bar {
+        background-color: #080D0B;
+        border-bottom: 1px solid #1B2A20;
+      }
+      .thunar entry, .thunar button {
+        background-color: #1B2A20;
+        color: #DCE9DF;
+      }
+      .thunar button:hover, .thunar .path-bar button:hover { color: #A3E635; }
+      .thunar statusbar { color: #8CA995; }
     '';
     gtk4.extraCss = ''
-      window, .background { background-color: #101A15; color: #DCE9DF; }
+      window, .background { background-color: #080D0B; color: #DCE9DF; }
       headerbar { background-color: #080D0B; color: #DCE9DF; }
-      button, entry { background-color: #1B2A20; color: #DCE9DF; }
+      button, entry { background-color: #1B2A20; color: #DCE9DF; border-radius: 0; }
       button:hover { color: #39FF88; }
       selection, :selected { background-color: #1B2A20; color: #39FF88; }
     '';
