@@ -73,20 +73,26 @@
       memory = {
         format = " {}%";
         format-alt = " {used}/{total} GiB";
+        format-alt-click = "click-right";
         interval = 5;
+        on-click = "kitty --class modal --override remember_window_size=no -e btop";
       };
 
       cpu = {
         format = " {usage}%";
         format-alt = " {avg_frequency} GHz";
+        format-alt-click = "click-right";
         interval = 5;
+        on-click = "kitty --class modal --override remember_window_size=no -e btop";
       };
 
       disk = {
         format = "󰋊 {}%";
         format-alt = "󰋊 {used}/{total} GiB";
+        format-alt-click = "click-right";
         interval = 5;
         path = "/";
+        on-click = "kitty --class modal --override remember_window_size=no -e btop";
       };
 
       network = {

@@ -238,7 +238,7 @@
         match:class = ^(modal)$
         float = true
         center = true
-        size = 800 600
+        size = 920 700
         stay_focused = true
         suppress_event = maximize fullscreen
       }
