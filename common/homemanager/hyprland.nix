@@ -46,7 +46,7 @@
         "NIXOS_OZONE_WL,1"
         "OZONE_PLATFORM,wayland"
         "XCURSOR_THEME,everforest-cursors"
-        "XCURSOR_SIZE,24"
+        "XCURSOR_SIZE,32"
       ];
 
       exec-once = [
