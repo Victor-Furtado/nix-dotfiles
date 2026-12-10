@@ -136,16 +136,17 @@
         "$mod, Return, exec, $term"
         "$mod, E, exec, $files"
         "$mod, SPACE, exec, $menu"
-        "$mod, D, exec, $menu"
+
+        "$mod, M, exec, ${lib.getExe pkgs.chromium} --app=https://music.youtube.com --class=webapp-ytmusic"
+        "$mod, Y, exec, ${lib.getExe pkgs.chromium} --app=https://youtube.com --class=webapp-youtube"
+        "$mod, W, exec, ${lib.getExe pkgs.chromium} --app=https://web.whatsapp.com --class=webapp-whatsapp"
+        "$mod, T, exec, ${lib.getExe pkgs.chromium} --app=https://web.telegram.org --class=webapp-telegram"
 
         "$mod, Q, killactive"
         "$mod SHIFT, Q, exit"
         "$mod, F, fullscreen"
-        "$mod, Space, togglefloating"
-        "$mod, P, pseudo"
-        "$mod, S, layoutmsg, togglesplit"
-        "$mod SHIFT, Space, workspaceopt, allfloat"
-        "$mod SHIFT, P, workspaceopt, allpseudo"
+        "$mod, Backspace, exec, ${lib.getExe' pkgs.psmisc "killall"} waybar || ${lib.getExe pkgs.waybar}"
+        "$mod SHIFT, Backspace, exec, ${lib.getExe' pkgs.hyprland "hyprctl"} dispatch exit"
 
         "$mod, Tab, cyclenext"
         "$mod, G, togglegroup"
@@ -163,8 +164,8 @@
         "$mod CTRL, up, resizeactive, 0 -20"
         "$mod CTRL, down, resizeactive, 0 20"
 
-        "$mod, minus, movetoworkspace, special"
-        "$mod, equal, togglespecialworkspace"
+        "$mod, SHIFT, Escape, movetoworkspace, special"
+        "$mod, Escape, togglespecialworkspace"
 
         "$mod, 1, workspace, 1"
         "$mod, 2, workspace, 2"
@@ -197,8 +198,8 @@
         ", XF86AudioLowerVolume, exec, ${lib.getExe pkgs.pamixer} -ud 3"
         ", XF86AudioRaiseVolume, exec, ${lib.getExe pkgs.pamixer} -ui 3"
         ", XF86AudioMute, exec, ${lib.getExe pkgs.pamixer} -t"
-        ", XF86MonBrightnessDown, exec, ${lib.getExe pkgs.brightnessctl} set 1%-"
-        ", XF86MonBrightnessUp, exec, ${lib.getExe pkgs.brightnessctl} set +1%"
+        ", XF86MonBrightnessDown, exec, ${lib.getExe pkgs.brightnessctl} set 5%-"
+        ", XF86MonBrightnessUp, exec, ${lib.getExe pkgs.brightnessctl} set +5%"
       ];
 
       bindm = [
