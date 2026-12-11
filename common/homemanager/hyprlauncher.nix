@@ -28,8 +28,6 @@ let
   };
 in
 {
-  home.packages = [ pkgs.papirus-icon-theme ];
-
   services.hyprlauncher = {
     enable = true;
     settings = {
@@ -74,6 +72,5 @@ in
     font_family_monospace = JetBrains Mono
     font_size = 13
     small_font_size = 11
-    icon_theme = Papirus-Dark
   '';
 }

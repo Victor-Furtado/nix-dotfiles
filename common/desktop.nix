@@ -24,5 +24,11 @@
     brightnessctl
     btop
     wiremix
+    gtk-engine-murrine
+    (colloid-gtk-theme.override {
+      themeVariants = [ "green" ];
+      colorVariants = [ "dark" ];
+      tweaks = [ "black" "rimless" ];
+    })
   ];
 }
