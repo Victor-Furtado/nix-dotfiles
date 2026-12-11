@@ -145,6 +145,8 @@
         "$mod, Y, exec, ${lib.getExe pkgs.chromium} --app=https://youtube.com --class=webapp-youtube"
         "$mod, W, exec, ${lib.getExe pkgs.chromium} --app=https://web.whatsapp.com --class=webapp-whatsapp"
         "$mod, T, exec, ${lib.getExe pkgs.chromium} --app=https://web.telegram.org --class=webapp-telegram"
+        "$mod, D, exec, ${lib.getExe pkgs.discord}"
+        "$mod, S, exec, ${lib.getExe pkgs.steam}"
 
         "$mod, Q, killactive"
         "$mod SHIFT, Q, exit"

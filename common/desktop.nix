@@ -19,10 +19,13 @@
     nerd-fonts.jetbrains-mono
   ];
 
+  programs.steam.enable = true;
+
   environment.systemPackages = with pkgs; [
     bluetui
     brightnessctl
     btop
+    discord
     wiremix
     gtk-engine-murrine
     (colloid-gtk-theme.override {
